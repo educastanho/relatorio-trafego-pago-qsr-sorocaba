@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório de Tráfego Pago — Quintal São Roque Sorocaba</title>
+<style>
+:root {
+  --teal-dark:#0F6E56; --teal-mid:#1D9E75; --teal-light:#E1F5EE;
+  --amber-dark:#854F0B; --amber-mid:#BA7517; --amber-light:#FAEEDA;
+  --red-dark:#A32D2D; --red-light:#FCEBEB;
+  --blue-dark:#185FA5; --blue-light:#E6F1FB;
+  --gray:#5F5E5A; --dark:#2C2C2A; --bg:#F8F7F4; --border:#E4E1D8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--dark);background:#fff;font-size:15px;line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:100;padding:0 40px;display:flex;align-items:center;height:52px;}
+.nav-logo{font-size:13px;font-weight:700;color:var(--teal-dark);margin-right:32px;white-space:nowrap;}
+.nav-links{display:flex;}
+.nav-links a{font-size:12.5px;color:var(--gray);padding:0 14px;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap;}
+.nav-links a:hover{color:var(--teal-mid);border-color:var(--teal-mid);}
+.hero{background:var(--teal-dark);padding:64px 40px 56px;}
+.hero-inner{max-width:1100px;margin:0 auto;}
+.hero-tag{background:rgba(255,255,255,0.12);color:#9FE1CB;font-size:11px;padding:4px 14px;border-radius:20px;display:inline-block;margin-bottom:20px;letter-spacing:0.07em;text-transform:uppercase;}
+.hero-title{color:#fff;font-size:42px;font-weight:700;line-height:1.15;margin-bottom:10px;}
+.hero-sub{color:#9FE1CB;font-size:17px;margin-bottom:6px;}
+.hero-period{color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:48px;}
+.hero-cards{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-card{background:rgba(255,255,255,0.1);border-radius:12px;padding:20px 22px;min-width:130px;flex:1;text-align:center;}
+.hero-card-val{color:#fff;font-size:30px;font-weight:700;line-height:1;}
+.hero-card-label{color:#9FE1CB;font-size:11px;margin-top:6px;line-height:1.4;}
+.section{padding:52px 40px;max-width:1100px;margin:0 auto;}
+.section-header{margin-bottom:28px;}
+.section-tag{font-size:11px;color:var(--teal-mid);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:6px;}
+.section-title{font-size:26px;font-weight:700;color:var(--dark);line-height:1.2;}
+.section-divider{border:none;border-top:2.5px solid var(--teal-mid);margin-top:10px;}
+.intro-text{font-size:15px;color:#3A3937;line-height:1.8;margin-bottom:32px;max-width:820px;}
+.metrics-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:40px;}
+.metric-card{border-radius:10px;padding:18px 16px;text-align:center;}
+.mc-green{background:var(--teal-light);}
+.mc-amber{background:var(--amber-light);}
+.mc-val{font-size:22px;font-weight:700;}
+.mc-green .mc-val{color:var(--teal-dark);}
+.mc-amber .mc-val{color:var(--amber-dark);}
+.mc-label{font-size:10.5px;color:var(--gray);margin-top:5px;line-height:1.4;}
+.insights-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.insight-box{border-left:3.5px solid;padding:14px 16px;border-radius:0 8px 8px 0;}
+.ib-green{border-color:var(--teal-mid);background:var(--teal-light);}
+.ib-amber{border-color:var(--amber-mid);background:var(--amber-light);}
+.ib-red{border-color:var(--red-dark);background:var(--red-light);}
+.insight-title{font-size:12px;font-weight:700;color:var(--dark);margin-bottom:5px;}
+.insight-text{font-size:11.5px;color:var(--gray);line-height:1.6;}
+.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead tr{background:var(--teal-dark);}
+th{color:#fff;padding:11px 13px;text-align:center;font-size:11px;font-weight:600;white-space:nowrap;}
+th.left{text-align:left;}
+td{padding:10px 13px;border-bottom:1px solid var(--border);color:var(--dark);text-align:center;white-space:nowrap;}
+td.left{text-align:left;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:nth-child(even) td{background:var(--bg);}
+tbody tr:hover td{background:#f0faf6;}
+.total-row td{background:var(--teal-light)!important;font-weight:700;color:var(--teal-dark);}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.badge-top{background:var(--teal-light);color:var(--teal-dark);}
+.badge-medio{background:var(--amber-light);color:var(--amber-dark);}
+.badge-fraco{background:var(--red-light);color:var(--red-dark);}
+.g{color:var(--teal-dark);font-weight:700;}
+.r{color:var(--red-dark);font-weight:700;}
+.a{color:var(--amber-dark);font-weight:700;}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:40px;}
+.chart-title{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.chart-desc{font-size:11.5px;color:var(--gray);margin-bottom:16px;line-height:1.5;}
+.bar-row{margin-bottom:8px;}
+.bar-name{font-size:11.5px;color:var(--dark);margin-bottom:3px;}
+.bar-wrap{display:flex;align-items:center;gap:8px;}
+.bar-bg{flex:1;background:#F1EFE8;border-radius:4px;height:20px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;}
+.bar-val{font-size:11.5px;font-weight:700;min-width:60px;text-align:right;}
+.cat-section{background:var(--bg);border-radius:12px;padding:28px;margin-top:40px;}
+.cat-title{font-size:17px;font-weight:700;color:var(--dark);margin-bottom:16px;}
+.rec-grid{display:grid;gap:14px;}
+.rec-box{border-left:4px solid;padding:16px 20px;border-radius:0 10px 10px 0;}
+.rec-green{border-color:var(--teal-mid);background:var(--teal-light);}
+.rec-red{border-color:var(--red-dark);background:var(--red-light);}
+.rec-amber{border-color:var(--amber-mid);background:var(--amber-light);}
+.rec-blue{border-color:var(--blue-dark);background:var(--blue-light);}
+.rec-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px;flex-wrap:wrap;gap:6px;}
+.rec-priority{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;}
+.rec-green .rec-priority{color:var(--teal-dark);}
+.rec-red .rec-priority{color:var(--red-dark);}
+.rec-amber .rec-priority{color:var(--amber-dark);}
+.rec-blue .rec-priority{color:var(--blue-dark);}
+.rec-title{font-size:14px;font-weight:700;color:var(--dark);margin-top:2px;}
+.rec-tags{font-size:11px;color:var(--gray);white-space:nowrap;}
+.rec-text{font-size:12.5px;color:#4A4845;line-height:1.65;}
+footer{background:var(--teal-dark);padding:32px 40px;color:rgba(255,255,255,0.5);font-size:12px;text-align:center;}
+footer strong{color:rgba(255,255,255,0.8);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Quintal São Roque · Sorocaba</div>
+  <div class="nav-links">
+    <a href="#resumo">Resumo</a>
+    <a href="#criativos">Criativos</a>
+    <a href="#graficos">Gráficos</a>
+    <a href="#categorias">Categorias</a>
+    <a href="#recomendacoes">Recomendações</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Quintal São Roque · Unidade Sorocaba</div>
+    <div class="hero-title">Relatório de<br>Tráfego Pago</div>
+    <div class="hero-sub">Quintal São Roque — Unidade Sorocaba</div>
+    <div class="hero-period">Fevereiro — Abril de 2026 · 11 criativos analisados</div>
+    <div class="hero-cards">
+      <div class="hero-card"><div class="hero-card-val">11</div><div class="hero-card-label">criativos<br>analisados</div></div>
+      <div class="hero-card"><div class="hero-card-val">100</div><div class="hero-card-label">leads<br>gerados</div></div>
+      <div class="hero-card"><div class="hero-card-val">R$1.159</div><div class="hero-card-label">total<br>investido</div></div>
+      <div class="hero-card"><div class="hero-card-val">R$11,59</div><div class="hero-card-label">CPL<br>médio</div></div>
+      <div class="hero-card"><div class="hero-card-val">65.008</div><div class="hero-card-label">impressões<br>totais</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="resumo" class="section">
+  <div class="section-header">
+    <div class="section-tag">Visão geral</div>
+    <div class="section-title">Resumo Executivo</div>
+    <hr class="section-divider">
+  </div>
+  <p class="intro-text">Entre fevereiro e abril de 2026, o Quintal São Roque (Unidade Sorocaba) veiculou <strong>11 criativos de tráfego pago</strong> com investimento médio de R$15/dia por anúncio. O portfólio gerou <strong>100 leads qualificados no WhatsApp</strong>, totalizando R$1.159,38 investidos e CPL médio de R$11,59. O destaque absoluto foi o <strong>Vídeo Parmegiana</strong> — formato audiovisual de produto — que sozinho gerou 31% de todos os leads com o menor CPL da carteira (R$3,29). O resultado confirma que conteúdo que desperta desejo pelo produto supera qualquer formato institucional ou genérico.</p>
+  <div class="metrics-grid">
+    <div class="metric-card mc-green"><div class="mc-val">100</div><div class="mc-label">Leads totais gerados</div></div>
+    <div class="metric-card mc-amber"><div class="mc-val">R$1.159</div><div class="mc-label">Total investido</div></div>
+    <div class="metric-card mc-amber"><div class="mc-val">R$11,59</div><div class="mc-label">CPL médio</div></div>
+    <div class="metric-card mc-green"><div class="mc-val">R$3,29</div><div class="mc-label">Melhor CPL</div></div>
+    <div class="metric-card mc-green"><div class="mc-val">1,21%</div><div class="mc-label">Melhor CTR</div></div>
+  </div>
+  <div style="font-size:16px;font-weight:700;color:var(--dark);margin-bottom:14px;">Principais Insights</div>
+  <div class="insights-grid">
+    <div class="insight-box ib-green">
+      <div class="insight-title">Vídeo de produto é o formato mais eficiente</div>
+      <div class="insight-text">O Vídeo Parmegiana gerou 31 leads com CTR de 1,21% e CPL de R$3,29 — quase 4× acima da média de CTR da carteira (0,44%). Conteúdo audiovisual com produto real performa muito melhor que imagens institucionais ou estáticas.</div>
+    </div>
+    <div class="insight-box ib-green">
+      <div class="insight-title">Promoção concreta supera genérico em Happy Hour</div>
+      <div class="insight-text">O HH Cerveja Amstel teve CPL de R$17,46 enquanto HH Fev e Motion HH ultrapassaram R$50. A presença de um produto específico com oferta direta melhora significativamente a conversão nessa categoria.</div>
+    </div>
+    <div class="insight-box ib-amber">
+      <div class="insight-title">Gargalo pós-clique nos criativos de aniversário</div>
+      <div class="insight-text">Aniversário Estática e Confraternização têm CPC eficiente (R$3,57–R$4,01), mas apenas 5 leads cada. O clique está acontecendo; o problema está na jornada de atendimento no WhatsApp após o contato inicial.</div>
+    </div>
+    <div class="insight-box ib-red">
+      <div class="insight-title">Happy Hour Fevereiro — verificar e encerrar</div>
+      <div class="insight-text">Campanha encerrada em 27/Fev com CPL de R$52,05 — o pior da carteira. Verificar se o orçamento ainda está ativo e redirecionar para o Vídeo Parmegiana ou Role Sorocaba imediatamente.</div>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--bg);padding:1px 0;">
+<div id="criativos" class="section">
+  <div class="section-header">
+    <div class="section-tag">Dados completos</div>
+    <div class="section-title">Performance por Criativo</div>
+    <hr class="section-divider">
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="left">#</th><th class="left">Criativo</th><th class="left">Categoria</th>
+          <th>Impressões</th><th>Alcance</th><th>CTR</th><th>Leads</th><th>CPC</th><th>CPL</th><th>Investido</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="left">1</td><td class="left"><strong>Vídeo Parmegiana</strong></td><td class="left">Produto</td><td>5.052</td><td>2.692</td><td class="g">1,21%</td><td class="g">31</td><td>R$1,67</td><td class="g">R$3,29</td><td>R$101,92</td><td><span class="badge badge-top">Top</span></td></tr>
+        <tr><td class="left">2</td><td class="left"><strong>Role Sorocaba</strong></td><td class="left">Reconhecimento</td><td>8.273</td><td>5.872</td><td class="g">0,77%</td><td class="g">24</td><td>R$1,65</td><td class="g">R$4,40</td><td>R$105,63</td><td><span class="badge badge-top">Top</span></td></tr>
+        <tr><td class="left">3</td><td class="left">Marcelo e Andrea</td><td class="left">Institucional</td><td>5.550</td><td>3.092</td><td>0,45%</td><td>7</td><td>R$4,08</td><td>R$14,59</td><td>R$102,11</td><td><span class="badge badge-medio">Médio</span></td></tr>
+        <tr><td class="left">4</td><td class="left">HH Influencer</td><td class="left">Happy Hour</td><td>5.752</td><td>3.038</td><td>0,28%</td><td>7</td><td>R$6,44</td><td>R$14,72</td><td>R$103,06</td><td><span class="badge badge-medio">Médio</span></td></tr>
+        <tr><td class="left">5</td><td class="left">HH Cerveja Amstel</td><td class="left">Happy Hour</td><td>5.354</td><td>2.975</td><td>0,39%</td><td>6</td><td>R$4,99</td><td>R$17,46</td><td>R$104,76</td><td><span class="badge badge-medio">Médio</span></td></tr>
+        <tr><td class="left">6</td><td class="left">Aniv. Influencer A/B</td><td class="left">Aniversário</td><td>6.369</td><td>3.743</td><td>0,27%</td><td>6</td><td>R$7,74</td><td class="a">R$21,94</td><td>R$131,65</td><td><span class="badge badge-medio">Médio</span></td></tr>
+        <tr><td class="left">7</td><td class="left">Aniversário Estática</td><td class="left">Aniversário</td><td>9.029</td><td>5.086</td><td>0,29%</td><td>5</td><td>R$4,01</td><td class="a">R$20,86</td><td>R$104,30</td><td><span class="badge badge-medio">Médio</span></td></tr>
+        <tr><td class="left">8</td><td class="left">Evento Corporativo</td><td class="left">Evento</td><td>5.013</td><td>2.775</td><td>0,36%</td><td>5</td><td>R$5,61</td><td class="a">R$20,20</td><td>R$101,01</td><td><span class="badge badge-medio">Médio</span></td></tr>
+        <tr><td class="left">9</td><td class="left">Confraternização</td><td class="left">Evento</td><td>8.402</td><td>4.633</td><td>0,33%</td><td>5</td><td>R$3,57</td><td class="a">R$19,97</td><td>R$99,84</td><td><span class="badge badge-medio">Médio</span></td></tr>
+        <tr><td class="left">10</td><td class="left">Motion Happy Hour</td><td class="left">Happy Hour</td><td>5.380</td><td>2.900</td><td>0,32%</td><td>2</td><td>R$5,94</td><td class="r">R$50,51</td><td>R$101,01</td><td><span class="badge badge-fraco">Fraco</span></td></tr>
+        <tr><td class="left">11</td><td class="left">Happy Hour (Fev)</td><td class="left">Happy Hour</td><td>5.834</td><td>3.351</td><td>0,17%</td><td>2</td><td>R$10,41</td><td class="r">R$52,05</td><td>R$104,09</td><td><span class="badge badge-fraco">Fraco</span></td></tr>
+        <tr class="total-row"><td class="left" colspan="2">TOTAL GERAL</td><td class="left">—</td><td>65.008</td><td>36.547</td><td>—</td><td>100</td><td>—</td><td>R$11,59</td><td>R$1.159,38</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--gray);margin-top:10px;font-style:italic;">* Top = CPL abaixo de R$5 ou 20+ leads &nbsp;|&nbsp; Médio = CPL R$5–R$22 &nbsp;|&nbsp; Fraco = CPL acima de R$25 com poucos leads</p>
+</div>
+</div>
+
+<div id="graficos" class="section">
+  <div class="section-header">
+    <div class="section-tag">Análise visual</div>
+    <div class="section-title">Gráficos de Performance</div>
+    <hr class="section-divider">
+  </div>
+  <div class="chart-title">Leads Gerados por Criativo</div>
+  <div class="chart-desc">Total de leads capturados via WhatsApp. Vídeo Parmegiana representa 31% de todos os leads sozinho.</div>
+  <div style="margin-bottom:40px;">
+    <div class="bar-row"><div class="bar-name">Vídeo Parmegiana</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:100%;background:#0F6E56;"></div></div><div class="bar-val" style="color:#0F6E56;">31</div></div></div>
+    <div class="bar-row"><div class="bar-name">Role Sorocaba</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:77%;background:#1D9E75;"></div></div><div class="bar-val" style="color:#0F6E56;">24</div></div></div>
+    <div class="bar-row"><div class="bar-name">Marcelo e Andrea</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:23%;background:#7BB3A0;"></div></div><div class="bar-val">7</div></div></div>
+    <div class="bar-row"><div class="bar-name">HH Influencer</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:23%;background:#7BB3A0;"></div></div><div class="bar-val">7</div></div></div>
+    <div class="bar-row"><div class="bar-name">HH Cerveja Amstel</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:19%;background:#A3C8BA;"></div></div><div class="bar-val">6</div></div></div>
+    <div class="bar-row"><div class="bar-name">Aniv. Influencer A/B</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:19%;background:#A3C8BA;"></div></div><div class="bar-val">6</div></div></div>
+    <div class="bar-row"><div class="bar-name">Aniversário Estática</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:16%;background:#BDD8D0;"></div></div><div class="bar-val">5</div></div></div>
+    <div class="bar-row"><div class="bar-name">Evento Corporativo</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:16%;background:#BDD8D0;"></div></div><div class="bar-val">5</div></div></div>
+    <div class="bar-row"><div class="bar-name">Confraternização</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:16%;background:#BDD8D0;"></div></div><div class="bar-val">5</div></div></div>
+    <div class="bar-row"><div class="bar-name">Motion Happy Hour</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:6%;background:#D4B48A;"></div></div><div class="bar-val" style="color:#854F0B;">2</div></div></div>
+    <div class="bar-row"><div class="bar-name">Happy Hour (Fev)</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:6%;background:#D09090;"></div></div><div class="bar-val" style="color:#A32D2D;">2</div></div></div>
+  </div>
+  <div class="charts-grid">
+    <div>
+      <div class="chart-title">CTR por Criativo</div>
+      <div class="chart-desc">Taxa de clique sobre impressões. Média da carteira: 0,44%.</div>
+      <div class="bar-row"><div class="bar-name">Vídeo Parmegiana</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:100%;background:#0F6E56;"></div></div><div class="bar-val" style="color:#0F6E56;">1,21%</div></div></div>
+      <div class="bar-row"><div class="bar-name">Role Sorocaba</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:64%;background:#1D9E75;"></div></div><div class="bar-val" style="color:#0F6E56;">0,77%</div></div></div>
+      <div class="bar-row"><div class="bar-name">Marcelo e Andrea</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:37%;background:#7BB3A0;"></div></div><div class="bar-val">0,45%</div></div></div>
+      <div class="bar-row"><div class="bar-name">HH Cerveja Amstel</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:32%;background:#A3C8BA;"></div></div><div class="bar-val">0,39%</div></div></div>
+      <div class="bar-row"><div class="bar-name">Evento Corporativo</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:30%;background:#A3C8BA;"></div></div><div class="bar-val">0,36%</div></div></div>
+      <div class="bar-row"><div class="bar-name">Confraternização</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:27%;background:#BDD8D0;"></div></div><div class="bar-val">0,33%</div></div></div>
+      <div class="bar-row"><div class="bar-name">Motion Happy Hour</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:26%;background:#BDD8D0;"></div></div><div class="bar-val">0,32%</div></div></div>
+      <div class="bar-row"><div class="bar-name">Aniversário Estática</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:24%;background:#D4B48A;"></div></div><div class="bar-val">0,29%</div></div></div>
+      <div class="bar-row"><div class="bar-name">HH Influencer</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:23%;background:#D4B48A;"></div></div><div class="bar-val">0,28%</div></div></div>
+      <div class="bar-row"><div class="bar-name">Aniv. Influencer A/B</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:22%;background:#D09090;"></div></div><div class="bar-val">0,27%</div></div></div>
+      <div class="bar-row"><div class="bar-name">Happy Hour (Fev)</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:14%;background:#C47070;"></div></div><div class="bar-val" style="color:#A32D2D;">0,17%</div></div></div>
+    </div>
+    <div>
+      <div class="chart-title">CPL por Criativo (R$)</div>
+      <div class="chart-desc">Custo por lead. Quanto menor, mais eficiente. Média: R$11,59.</div>
+      <div class="bar-row"><div class="bar-name">Vídeo Parmegiana</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:6%;background:#0F6E56;"></div></div><div class="bar-val" style="color:#0F6E56;">R$3,29</div></div></div>
+      <div class="bar-row"><div class="bar-name">Role Sorocaba</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:8%;background:#1D9E75;"></div></div><div class="bar-val" style="color:#0F6E56;">R$4,40</div></div></div>
+      <div class="bar-row"><div class="bar-name">Marcelo e Andrea</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:28%;background:#7BB3A0;"></div></div><div class="bar-val">R$14,59</div></div></div>
+      <div class="bar-row"><div class="bar-name">HH Influencer</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:28%;background:#A3C8BA;"></div></div><div class="bar-val">R$14,72</div></div></div>
+      <div class="bar-row"><div class="bar-name">HH Cerveja Amstel</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:34%;background:#A3C8BA;"></div></div><div class="bar-val">R$17,46</div></div></div>
+      <div class="bar-row"><div class="bar-name">Confraternização</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:38%;background:#BDD8D0;"></div></div><div class="bar-val">R$19,97</div></div></div>
+      <div class="bar-row"><div class="bar-name">Evento Corporativo</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:39%;background:#BDD8D0;"></div></div><div class="bar-val">R$20,20</div></div></div>
+      <div class="bar-row"><div class="bar-name">Aniversário Estática</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:40%;background:#D4B48A;"></div></div><div class="bar-val">R$20,86</div></div></div>
+      <div class="bar-row"><div class="bar-name">Aniv. Influencer A/B</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:42%;background:#D4B48A;"></div></div><div class="bar-val">R$21,94</div></div></div>
+      <div class="bar-row"><div class="bar-name">Motion Happy Hour</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:97%;background:#D09090;"></div></div><div class="bar-val" style="color:#A32D2D;">R$50,51</div></div></div>
+      <div class="bar-row"><div class="bar-name">Happy Hour (Fev)</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:100%;background:#C47070;"></div></div><div class="bar-val" style="color:#A32D2D;">R$52,05</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--bg);padding:1px 0;">
+<div id="categorias" class="section">
+  <div class="section-header">
+    <div class="section-tag">Agrupamento estratégico</div>
+    <div class="section-title">Performance por Categoria</div>
+    <hr class="section-divider">
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th class="left">Categoria</th><th>Criativos</th><th>Leads</th><th>% dos Leads</th><th>Investido</th><th>CPL Médio</th><th>Avaliação</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="left"><strong>Produto</strong></td><td>1</td><td class="g">31</td><td class="g">31,0%</td><td>R$101,92</td><td class="g">R$3,29</td><td><span class="badge badge-top">Excelente</span></td></tr>
+        <tr><td class="left"><strong>Reconhecimento</strong></td><td>1</td><td class="g">24</td><td class="g">24,0%</td><td>R$105,63</td><td class="g">R$4,40</td><td><span class="badge badge-top">Excelente</span></td></tr>
+        <tr><td class="left"><strong>Institucional</strong></td><td>1</td><td>7</td><td>7,0%</td><td>R$102,11</td><td>R$14,59</td><td><span class="badge badge-medio">Médio</span></td></tr>
+        <tr><td class="left"><strong>Aniversário</strong></td><td>2</td><td>11</td><td>11,0%</td><td>R$235,95</td><td class="a">R$21,45</td><td><span class="badge badge-medio">Médio</span></td></tr>
+        <tr><td class="left"><strong>Evento</strong></td><td>2</td><td>10</td><td>10,0%</td><td>R$200,85</td><td class="a">R$20,09</td><td><span class="badge badge-medio">Médio</span></td></tr>
+        <tr><td class="left"><strong>Happy Hour</strong></td><td>4</td><td>17</td><td>17,0%</td><td>R$412,92</td><td class="r">R$24,29</td><td><span class="badge badge-fraco">Atenção</span></td></tr>
+        <tr class="total-row"><td class="left">TOTAL</td><td>11</td><td>100</td><td>100%</td><td>R$1.159,38</td><td>R$11,59</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cat-section">
+    <div class="cat-title">Análise por Categoria</div>
+    <div class="insights-grid">
+      <div class="insight-box ib-green">
+        <div class="insight-title">Produto + Reconhecimento = 55% dos leads</div>
+        <div class="insight-text">Com apenas 2 criativos e R$207 investidos, essas categorias geraram 55 leads — CPL médio de R$3,76. São o motor do portfólio e devem receber a maior fatia do orçamento nos próximos ciclos.</div>
+      </div>
+      <div class="insight-box ib-amber">
+        <div class="insight-title">Happy Hour consome 36% do budget com 17% dos leads</div>
+        <div class="insight-text">4 criativos, R$413 investidos, CPL de R$24,29. O HH Cerveja Amstel prova que a categoria tem potencial. Pausar os 2 criativos mais fracos e testar novos formatos com produto e oferta direta.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="recomendacoes" class="section">
+  <div class="section-header">
+    <div class="section-tag">Próximos passos</div>
+    <div class="section-title">Recomendações Estratégicas</div>
+    <hr class="section-divider">
+  </div>
+  <div class="rec-grid">
+    <div class="rec-box rec-green">
+      <div class="rec-header">
+        <div><div class="rec-priority">Alta prioridade · Escalar</div><div class="rec-title">Escalar Vídeo Parmegiana — duplicar o orçamento</div></div>
+        <div class="rec-tags">CPL: R$3,29 · 31 leads</div>
+      </div>
+      <div class="rec-text">Com CPL de R$3,29 e 31 leads, esse criativo é o melhor ativo do portfólio. Recomenda-se aumentar o orçamento de R$15/dia para R$30–R$40/dia imediatamente. Se R$102 gerou 31 leads, R$200 deve gerar aproximadamente 60 leads mantendo o CPL baixo enquanto o criativo ainda está em fase de aprendizado favorável.</div>
+    </div>
+    <div class="rec-box rec-green">
+      <div class="rec-header">
+        <div><div class="rec-priority">Alta prioridade · Replicar</div><div class="rec-title">Criar mais vídeos de produto — Costela, Frango, Porção da Casa</div></div>
+        <div class="rec-tags">Formato: vídeo curto 15–30s</div>
+      </div>
+      <div class="rec-text">O sucesso do Vídeo Parmegiana confirma que conteúdo audiovisual mostrando o produto real, com close no prato e apelo ao desejo, supera qualquer criativo institucional. Produzir 3 novos vídeos de produto nos próximos 30 dias e rodá-los como testes A/B contra o Parmegiana para identificar novos vencedores.</div>
+    </div>
+    <div class="rec-box rec-red">
+      <div class="rec-header">
+        <div><div class="rec-priority">Urgente · Pausar</div><div class="rec-title">Pausar Motion HH e Happy Hour Fev — CPL acima de R$50</div></div>
+        <div class="rec-tags">CPL: R$50,51 e R$52,05 · 2 leads cada</div>
+      </div>
+      <div class="rec-text">Esses dois criativos têm o pior desempenho do portfólio: cada lead custa 15× mais que o Vídeo Parmegiana. O HH Fev já foi encerrado em 27/Fev — confirmar que não há orçamento residual ativo. O Motion HH deve ser pausado imediatamente. O orçamento liberado (~R$100–R$105) deve ser redirecionado para o Vídeo Parmegiana ou Role Sorocaba.</div>
+    </div>
+    <div class="rec-box rec-amber">
+      <div class="rec-header">
+        <div><div class="rec-priority">Médio prazo · Otimizar</div><div class="rec-title">Revisar jornada pós-clique dos criativos de Aniversário</div></div>
+        <div class="rec-tags">CPC: R$3,57–R$4,01 · cliques bons, leads fracos</div>
+      </div>
+      <div class="rec-text">Aniversário Estática e Confraternização têm CPC eficiente (abaixo da média), indicando que o anúncio atrai cliques. O problema está no atendimento no WhatsApp após o clique. Recomenda-se testar uma mensagem inicial automatizada — por exemplo: "Oi! Interesse em evento? Quantas pessoas seriam?" — para aumentar a taxa de conversão em lead qualificado.</div>
+    </div>
+    <div class="rec-box rec-blue">
+      <div class="rec-header">
+        <div><div class="rec-priority">Estrutural · Medir</div><div class="rec-title">Implementar UTM e rastrear CPL real até a mesa</div></div>
+        <div class="rec-tags">Ferramenta: UTM + planilha de fechamento</div>
+      </div>
+      <div class="rec-text">Atualmente o relatório mede leads no WhatsApp, mas não há dados sobre quantos viraram clientes pagantes. Recomenda-se adicionar parâmetros UTM nos links de cada campanha e criar uma planilha simples onde o time registra quais leads chegaram ao restaurante. Com isso, o próximo relatório terá Custo por Cliente Real — a métrica mais importante para o dono do negócio.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p style="margin-bottom:6px;"><strong>Quintal São Roque — Unidade Sorocaba</strong></p>
+  <p>Relatório de Tráfego Pago · Fevereiro–Abril 2026 · 11 criativos · 100 leads · R$1.159,38 investidos</p>
+  <p style="margin-top:10px;font-size:11px;opacity:.6;">Elaborado por Estrategista de Delivery — Dados extraídos do Gerenciador de Anúncios Meta</p>
+</footer>
+
+</body>
+</html>
