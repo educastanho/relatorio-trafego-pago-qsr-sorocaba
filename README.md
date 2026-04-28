@@ -1,1 +1,0 @@
-# relatorio-trafego-pago-qsr-sorocaba
